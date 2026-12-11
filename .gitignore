@@ -1,0 +1,15 @@
+# secrets & local data - NEVER commit these
+.env
+*.db
+*.sqlite
+backups/
+*.hcb
+*.dump.gpg
+backend/legacy_data/backup-*/
+# python
+__pycache__/
+.venv/
+.pytest_cache/
+# node
+node_modules/
+frontend/dist/

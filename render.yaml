@@ -1,0 +1,19 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: hafiz-concrete-api
+    runtime: python
+    rootDir: backend
+    plan: free                     # free instances sleep after ~15 min idle (first request takes ~1 min). "starter" avoids that.
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - { key: ENVIRONMENT, value: production }
+      - { key: PYTHON_VERSION, value: 3.12.3 }
+      - { key: DATABASE_URL, sync: false }          # Supabase connection string
+      - { key: SECRET_KEY, generateValue: true }
+      - { key: CORS_ORIGINS, sync: false }          # https://your-site.vercel.app
+      - { key: INITIAL_ADMIN_USERNAME, sync: false }
+      - { key: INITIAL_ADMIN_PASSWORD, sync: false }
+      - { key: ADMIN_RECOVERY_KEY, sync: false }
